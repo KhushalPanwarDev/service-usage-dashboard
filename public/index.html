@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f8">
+  <title>Service usage | Operations</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./offline-data.js" defer></script>
+  <script src="./summary-core.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">S</div><span>OPS / SERVICE HEALTH</span></div>
+      <div class="top-row"><div><p class="eyebrow">OPERATIONS / DAILY REVIEW</p><h1>Service usage</h1><p class="subhead">A quick read on reliability, latency, and spend.</p></div>
+        <div class="period-label"><span class="status-dot"></span> <span id="period-text">30 day overview</span></div></div>
+    </header>
+
+    <section class="filters" aria-label="Dashboard filters">
+      <label>Service<select id="service"><option value="">All services</option></select></label>
+      <label>From<input id="from" type="date"></label>
+      <label>To<input id="to" type="date"></label>
+      <button id="reset" type="button">Reset</button>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span>Loading usage data…</p>
+    <section id="dashboard" hidden>
+      <section class="cards" aria-label="Summary numbers">
+        <article class="card"><span class="card-label">Error rate</span><strong id="error-rate">—</strong><span id="error-detail" class="card-foot">Errors / requests</span></article>
+        <article class="card"><span class="card-label">Total spend</span><strong id="cost">—</strong><span class="card-foot">Valid cost values in selection</span></article>
+        <article class="card"><span class="card-label">Highest average p95</span><strong id="latency">—</strong><span id="latency-detail" class="card-foot">Across selected service-days</span></article>
+      </section>
+      <section class="quality" aria-labelledby="quality-title"><div class="quality-icon" aria-hidden="true">!</div><div><h2 id="quality-title">Data quality</h2><p id="quality-note"></p><ul id="quality-list"></ul></div></section>
+      <section class="data-section">
+        <div class="section-heading"><div><p class="eyebrow">DAILY DETAIL</p><h2>Usage by day</h2></div><span id="row-count" class="row-count"></span></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Requests</th><th scope="col">Errors</th><th scope="col">p95 latency</th><th scope="col">Cost</th></tr></thead><tbody id="rows"></tbody></table></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
