@@ -1,0 +1,11 @@
+{
+  "name": "service-usage-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small, dependency-free operations dashboard for service usage data.",
+  "scripts": {
+    "prestart": "node scripts/build-offline-data.js",
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
